@@ -1,0 +1,43 @@
+{
+  "xalissoApp": {
+    "tontine": {
+      "home": {
+        "title": "Tontines",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer une nouvelle tontine",
+        "createOrEditLabel": "Créer une tontine",
+        "notFound": "Aucune tontine trouvée"
+      },
+      "form": {
+        "lead": "Définissez les règles de votre cercle d'épargne.",
+        "sectionGeneral": "Informations générales",
+        "sectionMoney": "Paramètres financiers",
+        "sectionSchedule": "Calendrier",
+        "namePlaceholder": "Ex. Tontine de la famille",
+        "descriptionPlaceholder": "À quoi sert cette tontine ?",
+        "jackpotHint": "Montant total redistribué à chaque tour.",
+        "frequencyPlaceholder": "Choisir une fréquence"
+      },
+      "created": "Une nouvelle tontine a été créée avec l'identifiant {{ param }}",
+      "updated": "La tontine avec l'identifiant {{ param }} a été mise à jour",
+      "deleted": "La tontine avec l'identifiant {{ param }} a été supprimée",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer la tontine {{ id }} ?"
+      },
+      "detail": {
+        "title": "Tontine"
+      },
+      "id": "ID",
+      "name": "Nom",
+      "jackpot": "Cagnotte",
+      "contributionAmount": "Montant de la cotisation",
+      "description": "Description",
+      "maxMembers": "Nombre maximum de membres",
+      "frequency": "Fréquence",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
+      "userProfile": "Membre",
+      "transaction": "Transaction"
+    }
+  }
+}

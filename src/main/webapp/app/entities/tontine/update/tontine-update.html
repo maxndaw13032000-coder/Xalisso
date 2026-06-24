@@ -1,0 +1,240 @@
+<div class="xa-surface py-5 px-3">
+  <div class="xa-form-wrap mx-auto">
+    <!-- Header -->
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <span
+        class="bg-brand-soft text-brand rounded-3 d-inline-flex align-items-center justify-content-center"
+        style="width: 52px; height: 52px"
+      >
+        <fa-icon icon="piggy-bank" size="lg" />
+      </span>
+      <div>
+        <h1
+          id="jhi-tontine-heading"
+          data-cy="TontineCreateUpdateHeading"
+          class="h3 fw-bold mb-0"
+          jhiTranslate="xalissoApp.tontine.home.createOrEditLabel"
+        >
+          Créer une tontine
+        </h1>
+        <p class="text-secondary mb-0" jhiTranslate="xalissoApp.tontine.form.lead">Définissez les règles de votre cercle d'épargne.</p>
+      </div>
+    </div>
+
+    <jhi-alert-error />
+
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      @if (editForm.controls.id.value !== null) {
+        <input type="hidden" formControlName="id" />
+      }
+
+      <!-- Section: Informations générales -->
+      <div class="xa-card p-4 p-md-4 mb-4">
+        <h2 class="h6 text-uppercase text-secondary fw-bold mb-3" jhiTranslate="xalissoApp.tontine.form.sectionGeneral">
+          Informations générales
+        </h2>
+
+        @let nameRef = editForm.controls.name;
+        <div class="mb-3">
+          <label class="form-label" for="field_name" jhiTranslate="xalissoApp.tontine.name">Nom</label>
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            name="name"
+            id="field_name"
+            data-cy="name"
+            formControlName="name"
+            placeholder="{{ 'xalissoApp.tontine.form.namePlaceholder' | translate }}"
+            [class.is-invalid]="nameRef.invalid && nameRef.touched"
+          />
+          @if (nameRef.invalid && nameRef.touched) {
+            <div class="text-danger small mt-1" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</div>
+          }
+        </div>
+
+        <div class="mb-0">
+          <label class="form-label" for="field_description" jhiTranslate="xalissoApp.tontine.description">Description</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+            placeholder="{{ 'xalissoApp.tontine.form.descriptionPlaceholder' | translate }}"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Section: Paramètres financiers -->
+      <div class="xa-card p-4 p-md-4 mb-4">
+        <h2 class="h6 text-uppercase text-secondary fw-bold mb-3" jhiTranslate="xalissoApp.tontine.form.sectionMoney">
+          Paramètres financiers
+        </h2>
+
+        <div class="row g-3">
+          @let contributionAmountRef = editForm.controls.contributionAmount;
+          <div class="col-md-6">
+            <label class="form-label" for="field_contributionAmount" jhiTranslate="xalissoApp.tontine.contributionAmount">Cotisation</label>
+            <div class="input-group">
+              <input
+                type="number"
+                min="0"
+                class="form-control"
+                name="contributionAmount"
+                id="field_contributionAmount"
+                data-cy="contributionAmount"
+                formControlName="contributionAmount"
+                placeholder="0"
+                [class.is-invalid]="contributionAmountRef.invalid && contributionAmountRef.touched"
+              />
+              <span class="input-group-text">FCFA</span>
+            </div>
+            @if (contributionAmountRef.invalid && contributionAmountRef.touched) {
+              <div class="text-danger small mt-1" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</div>
+            }
+          </div>
+
+          @let maxMembersRef = editForm.controls.maxMembers;
+          <div class="col-md-6">
+            <label class="form-label" for="field_maxMembers" jhiTranslate="xalissoApp.tontine.maxMembers">Membres max</label>
+            <input
+              type="number"
+              min="2"
+              class="form-control"
+              name="maxMembers"
+              id="field_maxMembers"
+              data-cy="maxMembers"
+              formControlName="maxMembers"
+              placeholder="12"
+              [class.is-invalid]="maxMembersRef.invalid && maxMembersRef.touched"
+            />
+            @if (maxMembersRef.invalid && maxMembersRef.touched) {
+              <div class="text-danger small mt-1" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</div>
+            }
+          </div>
+
+          @let jackpotRef = editForm.controls.jackpot;
+          <div class="col-12">
+            <label class="form-label" for="field_jackpot" jhiTranslate="xalissoApp.tontine.jackpot">Cagnotte</label>
+            <div class="input-group">
+              <input
+                type="number"
+                min="0"
+                class="form-control"
+                name="jackpot"
+                id="field_jackpot"
+                data-cy="jackpot"
+                formControlName="jackpot"
+                placeholder="0"
+                [class.is-invalid]="jackpotRef.invalid && jackpotRef.touched"
+              />
+              <span class="input-group-text">FCFA</span>
+            </div>
+            <div class="form-text" jhiTranslate="xalissoApp.tontine.form.jackpotHint">Montant total redistribué à chaque tour.</div>
+            @if (jackpotRef.invalid && jackpotRef.touched) {
+              <div class="text-danger small mt-1" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Calendrier -->
+      <div class="xa-card p-4 p-md-4 mb-4">
+        <h2 class="h6 text-uppercase text-secondary fw-bold mb-3" jhiTranslate="xalissoApp.tontine.form.sectionSchedule">Calendrier</h2>
+
+        @let frequencyRef = editForm.controls.frequency;
+        <div class="mb-3">
+          <label class="form-label" for="field_frequency" jhiTranslate="xalissoApp.tontine.frequency">Fréquence</label>
+          <select
+            class="form-select"
+            name="frequency"
+            formControlName="frequency"
+            id="field_frequency"
+            data-cy="frequency"
+            [class.is-invalid]="frequencyRef.invalid && frequencyRef.touched"
+          >
+            <option [ngValue]="null">{{ 'xalissoApp.tontine.form.frequencyPlaceholder' | translate }}</option>
+            @for (frequency of frequencyValues; track $index) {
+              <option [value]="frequency">{{ 'xalissoApp.Frequency.' + frequency | translate }}</option>
+            }
+          </select>
+          @if (frequencyRef.invalid && frequencyRef.touched) {
+            <div class="text-danger small mt-1" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</div>
+          }
+        </div>
+
+        <div class="row g-3">
+          @let startDateRef = editForm.controls.startDate;
+          <div class="col-md-6">
+            <label class="form-label" for="field_startDate" jhiTranslate="xalissoApp.tontine.startDate">Date de début</label>
+            <div class="input-group">
+              <input
+                id="field_startDate"
+                data-cy="startDate"
+                type="text"
+                class="form-control"
+                name="startDate"
+                ngbDatepicker
+                #startDateDp="ngbDatepicker"
+                formControlName="startDate"
+                [class.is-invalid]="startDateRef.invalid && startDateRef.touched"
+              />
+              <button type="button" class="btn btn-outline-secondary" (click)="startDateDp.toggle()" aria-label="Choisir une date">
+                <fa-icon icon="calendar-alt" />
+              </button>
+            </div>
+            @if (startDateRef.invalid && startDateRef.touched) {
+              <div class="text-danger small mt-1" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</div>
+            }
+          </div>
+
+          @let endDateRef = editForm.controls.endDate;
+          <div class="col-md-6">
+            <label class="form-label" for="field_endDate" jhiTranslate="xalissoApp.tontine.endDate">Date de fin</label>
+            <div class="input-group">
+              <input
+                id="field_endDate"
+                data-cy="endDate"
+                type="text"
+                class="form-control"
+                name="endDate"
+                ngbDatepicker
+                #endDateDp="ngbDatepicker"
+                formControlName="endDate"
+                [class.is-invalid]="endDateRef.invalid && endDateRef.touched"
+              />
+              <button type="button" class="btn btn-outline-secondary" (click)="endDateDp.toggle()" aria-label="Choisir une date">
+                <fa-icon icon="calendar-alt" />
+              </button>
+            </div>
+            @if (endDateRef.invalid && endDateRef.touched) {
+              <div class="text-danger small mt-1" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="d-flex flex-wrap justify-content-end gap-2">
+        <button
+          type="button"
+          id="cancel-save"
+          data-cy="entityCreateCancelButton"
+          class="btn btn-outline-secondary btn-lg"
+          (click)="previousState()"
+        >
+          <fa-icon icon="ban" class="me-1" /><span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+        <button type="submit" id="save-entity" data-cy="entityCreateSaveButton" [disabled]="isSaving()" class="btn btn-primary btn-lg">
+          @if (isSaving()) {
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          } @else {
+            <fa-icon icon="save" class="me-1" />
+          }
+          <span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

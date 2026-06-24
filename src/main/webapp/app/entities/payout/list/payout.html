@@ -1,0 +1,77 @@
+<section class="app-page">
+  <header class="app-page__header" id="page-heading" data-cy="PayoutHeading">
+    <div>
+      <span class="app-page__eyebrow">Versements</span>
+      <h1>Sorties de caisse</h1>
+      <p>Suivez les montants verses aux beneficiaires de chaque tour.</p>
+    </div>
+    <div class="app-page__actions">
+      <button class="btn btn-light" type="button" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        Actualiser
+      </button>
+      <a id="jh-create-entity" data-cy="entityCreateButton" class="btn btn-primary" [routerLink]="['/payout/new']">
+        <fa-icon icon="plus" />
+        Ajouter
+      </a>
+    </div>
+  </header>
+
+  <jhi-alert-error />
+  <jhi-alert />
+
+  @if (payouts().length === 0) {
+    <div class="empty-state" id="no-result">
+      <fa-icon icon="money-bill-wave" />
+      <h2>Aucun versement</h2>
+      <p>Les versements aux beneficiaires apparaitront ici.</p>
+      <a class="btn btn-primary" [routerLink]="['/payout/new']">Ajouter un versement</a>
+    </div>
+  } @else {
+    <div class="entity-card-grid" id="entities">
+      @for (payout of payouts(); track trackId(payout)) {
+        <article class="entity-card entity-card--compact" data-cy="entityTable">
+          <div class="entity-card__top">
+            <div>
+              <span class="entity-card__label">{{ payout.reference || 'Versement #' + payout.id }}</span>
+              <h2>{{ payout.amount || 0 }} FCFA</h2>
+            </div>
+            <span class="status-pill" [class.status-pill--success]="payout.status === 'DONE'" [class.status-pill--danger]="payout.status === 'ERROR'">
+              {{ payout.status || 'PENDING' }}
+            </span>
+          </div>
+
+          <div class="metric-grid metric-grid--two">
+            <div>
+              <span>Beneficiaire</span>
+              <strong>#{{ payout.beneficiary?.id || '-' }}</strong>
+            </div>
+            <div>
+              <span>Operateur</span>
+              <strong>{{ payout.operator || '-' }}</strong>
+            </div>
+          </div>
+
+          <div class="entity-card__meta">
+            <span>Tontine: {{ payout.tontine?.id || '-' }}</span>
+            <span>{{ payout.createdAt | formatMediumDatetime }}</span>
+          </div>
+
+          <div class="entity-card__actions">
+            <a [routerLink]="['/payout', payout.id, 'view']" class="btn btn-light btn-sm" data-cy="entityDetailsButton">
+              <fa-icon icon="eye" />
+              Voir
+            </a>
+            <a [routerLink]="['/payout', payout.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+              <fa-icon icon="pencil-alt" />
+              Editer
+            </a>
+            <button type="button" (click)="delete(payout)" class="btn btn-outline-danger btn-sm" data-cy="entityDeleteButton">
+              <fa-icon icon="times" />
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

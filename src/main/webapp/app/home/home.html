@@ -1,0 +1,108 @@
+<div class="home-screen">
+  <section class="home-hero">
+    <div class="home-hero__text">
+      <span class="xa-chip">
+        <fa-icon icon="mobile-screen-button" />
+        Xalisso mobile
+      </span>
+      <h1>Votre tontine, claire et toujours dans la poche.</h1>
+      <p>Suivez les cotisations, les tours, les membres et les paiements depuis un tableau de bord pense pour le telephone.</p>
+    </div>
+
+    <div class="home-wallet">
+      <div>
+        <span class="home-wallet__label">Cagnotte active</span>
+        <strong>425 000 FCFA</strong>
+      </div>
+      <span class="home-wallet__status">En cours</span>
+      <div class="home-wallet__progress">
+        <span></span>
+      </div>
+      <div class="home-wallet__meta">
+        <span>8/12 membres</span>
+        <span>Prochain tour: vendredi</span>
+      </div>
+    </div>
+
+    <div class="home-actions">
+      <a class="btn btn-primary btn-lg" routerLink="/tontine/new">
+        <fa-icon icon="plus" />
+        Creer une tontine
+      </a>
+      <a class="btn btn-outline-primary btn-lg" routerLink="/tontine">
+        <fa-icon icon="list" />
+        Mes tontines
+      </a>
+    </div>
+  </section>
+
+  <section class="home-quick-grid" aria-label="Raccourcis">
+    <a routerLink="/tontine" class="home-quick">
+      <fa-icon icon="piggy-bank" />
+      <span>Tontines</span>
+      <strong>3 actives</strong>
+    </a>
+    <a routerLink="/transaction" class="home-quick">
+      <fa-icon icon="money-bill-wave" />
+      <span>Paiements</span>
+      <strong>12 suivis</strong>
+    </a>
+    <a routerLink="/tontine-membership" class="home-quick">
+      <fa-icon icon="users" />
+      <span>Membres</span>
+      <strong>36 invites</strong>
+    </a>
+    <a routerLink="/notification" class="home-quick">
+      <fa-icon icon="bell" />
+      <span>Alertes</span>
+      <strong>2 nouvelles</strong>
+    </a>
+  </section>
+
+  <section class="home-section">
+    <div class="home-section__heading">
+      <h2>Activite recente</h2>
+      <a routerLink="/transaction">Voir tout</a>
+    </div>
+    <div class="activity-list">
+      <div class="activity-item">
+        <span class="activity-item__icon"><fa-icon icon="check" /></span>
+        <div>
+          <strong>Cotisation recue</strong>
+          <p>Fatou a cotise 25 000 FCFA dans Tontine Famille.</p>
+        </div>
+      </div>
+      <div class="activity-item">
+        <span class="activity-item__icon activity-item__icon--gold"><fa-icon icon="calendar-alt" /></span>
+        <div>
+          <strong>Tour a venir</strong>
+          <p>Le prochain beneficiaire sera confirme cette semaine.</p>
+        </div>
+      </div>
+      <div class="activity-item">
+        <span class="activity-item__icon activity-item__icon--muted"><fa-icon icon="bell" /></span>
+        <div>
+          <strong>Rappel envoye</strong>
+          <p>3 membres doivent encore finaliser leur paiement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="home-section__heading">
+      <h2>Parcours tontine</h2>
+    </div>
+    <div class="flow-list">
+      @for (step of steps; track step.index) {
+        <div class="flow-step">
+          <span>{{ step.index }}</span>
+          <div>
+            <strong [jhiTranslate]="step.titleKey"></strong>
+            <p [jhiTranslate]="step.textKey"></p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</div>

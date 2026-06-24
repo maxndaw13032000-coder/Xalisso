@@ -1,0 +1,111 @@
+<div class="register-page d-flex justify-content-center align-items-center py-5">
+  <div class="col-md-6 col-lg-5">
+    <!-- HEADER CARD -->
+    <div class="text-center mb-4">
+      <h1 class="fw-bold text-success" data-cy="registerTitle" jhiTranslate="register.title">Création de compte utilisateur</h1>
+      <p class="text-muted">Simple, rapide et sécurisé</p>
+    </div>
+
+    <!-- ALERTS -->
+    @if (success()) {
+      <div class="alert alert-success shadow-sm border-0 rounded-3"><strong>✔</strong> Compte créé avec succès !</div>
+      <button class="btn btn-outline-success btn-lg w-100 rounded-3 shadow-sm mt-3" (click)="registerSuccess()">
+        Vérifier le code OTP
+      </button>
+    }
+
+    @if (error()) {
+      <div class="alert alert-danger shadow-sm border-0 rounded-3">Compte non créé. Réessayez plus tard.</div>
+    }
+
+    @if (errorUserExists()) {
+      <div class="alert alert-warning shadow-sm border-0 rounded-3">Ce compte existe déjà.</div>
+    }
+
+    @if (errorPhoneNumberExists()) {
+      <div class="alert alert-warning shadow-sm border-0 rounded-3">Numéro déjà utilisé.</div>
+    }
+
+    @if (doNotMatch()) {
+      <div class="alert alert-danger shadow-sm border-0 rounded-3">Les mots de passe ne correspondent pas.</div>
+    }
+
+    <!-- FORM CARD -->
+    @if (!success()) {
+      <form name="form" (ngSubmit)="register()" [formGroup]="registerForm" class="p-4 bg-white shadow-lg rounded-4 border">
+        <!-- INDICATIVE -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-success"> Indicatif </label>
+
+          <select class="form-select form-select-lg rounded-3" formControlName="indicative" (change)="onCountryChange($event)" required>
+            <option value="">Choisir</option>
+            <option *ngFor="let country of countries.sort((a, b) => a.name.localeCompare(b.name))" [value]="country.code">
+              {{ country.name }} ({{ country.code }})
+            </option>
+          </select>
+        </div>
+
+        <!-- PHONE -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-success" for="phoneNumber" jhiTranslate="global.form.phoneNumber.label">
+            Numéro de téléphone
+          </label>
+
+          <input
+            class="form-control form-control-lg rounded-3"
+            id="phoneNumber"
+            formControlName="phoneNumber"
+            placeholder="Ex: 771234567"
+          />
+
+          @let phoneNumberRef = registerForm.get('phoneNumber')!;
+          @if (phoneNumberRef.invalid && (phoneNumberRef.dirty || phoneNumberRef.touched)) {
+            <small class="text-danger">Numéro invalide</small>
+          }
+        </div>
+
+        <!-- FIRST NAME -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-success" for="firstName" jhiTranslate="global.form.firstName.label"> Prénom </label>
+
+          <input class="form-control form-control-lg rounded-3" id="firstName" formControlName="firstName" placeholder="Votre prénom" />
+        </div>
+
+        <!-- LAST NAME -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-success" for="lastName" jhiTranslate="global.form.lastName.label"> Nom </label>
+
+          <input class="form-control form-control-lg rounded-3" id="lastName" formControlName="lastName" placeholder="Votre nom" />
+        </div>
+
+        <!-- GENDER -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold text-success" for="gender" jhiTranslate="global.form.gender.label"> Genre </label>
+
+          <select class="form-select form-select-lg rounded-3" id="gender" formControlName="gender">
+            <option value="">Choisir...</option>
+            <option value="Homme">Homme</option>
+            <option value="Femme">Femme</option>
+          </select>
+        </div>
+
+        <!-- BUTTON -->
+        <button
+          type="submit"
+          class="btn btn-success btn-lg w-100 rounded-3 shadow-sm"
+          [disabled]="registerForm.invalid"
+          jhiTranslate="register.form.button"
+        >
+          Créer mon compte
+        </button>
+      </form>
+    }
+
+    <!-- FOOTER INFO -->
+    <div *ngIf="!success()" class="mt-4 text-center text-muted small">Renseignez tous les champs pour créer votre compte</div>
+    <div *ngIf="!success()" class="mt-2 text-center">
+      <span>Vous avez déjà un compte ?</span>
+      <a routerLink="/otp/sendotp" class="text-success fw-semibold">Connectez-vous</a>
+    </div>
+  </div>
+</div>

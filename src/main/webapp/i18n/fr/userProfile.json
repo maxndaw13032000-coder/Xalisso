@@ -1,0 +1,33 @@
+{
+  "xalissoApp": {
+    "userProfile": {
+      "home": {
+        "title": "UserProfiles",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau User Profile",
+        "createOrEditLabel": "Créer ou éditer un User Profile",
+        "notFound": "Aucun User Profile trouvé"
+      },
+      "created": "Un nouveau User Profile a été créé avec l'identifiant {{ param }}",
+      "updated": "Le User Profile avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le User Profile avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le User Profile {{ id }} ?"
+      },
+      "detail": {
+        "title": "User Profile"
+      },
+      "id": "ID",
+      "phoneNumber": "Phone Number",
+      "indicative": "Indicative",
+      "gender": "Gender",
+      "isVerify": "Is Verify",
+      "isKycVerified": "Is Kyc Verified",
+      "user": "User",
+      "kyc": "Kyc",
+      "otp": "Otp",
+      "tontine": "Tontine",
+      "notification": "Notification"
+    }
+  }
+}

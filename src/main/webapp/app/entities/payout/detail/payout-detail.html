@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (payout(); as payoutRef) {
+      <div>
+        <h2 data-cy="payoutDetailsHeading"><span jhiTranslate="xalissoApp.payout.detail.title">Payout</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ payoutRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.payout.reference">Reference</span></dt>
+          <dd>
+            <span>{{ payoutRef.reference }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.payout.amount">Amount</span></dt>
+          <dd>
+            <span>{{ payoutRef.amount }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.payout.operator">Operator</span></dt>
+          <dd>
+            <span [jhiTranslate]="'xalissoApp.Operator.' + (payoutRef.operator ?? 'null')">{{
+              { null: '', WAVE: 'WAVE', ORANGE_MONEY: 'ORANGE_MONEY' }[payoutRef.operator ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.payout.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'xalissoApp.Status.' + (payoutRef.status ?? 'null')">{{
+              { null: '', DONE: 'DONE', ERROR: 'ERROR', PENDING: 'PENDING' }[payoutRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.payout.createdAt">Created At</span></dt>
+          <dd>
+            <span>{{ payoutRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.payout.beneficiary">Beneficiary</span></dt>
+          <dd>
+            @if (payout()!.beneficiary) {
+              <div>
+                <a [routerLink]="['/user-profile', payout()!.beneficiary?.id, 'view']">{{ payoutRef.beneficiary?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.payout.tontine">Tontine</span></dt>
+          <dd>
+            @if (payout()!.tontine) {
+              <div>
+                <a [routerLink]="['/tontine', payout()!.tontine?.id, 'view']">{{ payoutRef.tontine?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/payout', payoutRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

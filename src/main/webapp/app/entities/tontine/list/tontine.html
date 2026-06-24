@@ -1,0 +1,81 @@
+<section class="app-page">
+  <header class="app-page__header" id="page-heading" data-cy="TontineHeading">
+    <div>
+      <span class="app-page__eyebrow">Epargne collective</span>
+      <h1>Mes tontines</h1>
+      <p>Suivez vos groupes, les montants attendus et les prochains tours.</p>
+    </div>
+    <div class="app-page__actions">
+      <button class="btn btn-light" type="button" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        Actualiser
+      </button>
+      <a id="jh-create-entity" data-cy="entityCreateButton" class="btn btn-primary" [routerLink]="['/tontine/new']">
+        <fa-icon icon="plus" />
+        Creer
+      </a>
+    </div>
+  </header>
+
+  <jhi-alert-error />
+  <jhi-alert />
+
+  @if (tontines().length === 0) {
+    <div class="empty-state" id="no-result">
+      <fa-icon icon="piggy-bank" />
+      <h2>Aucune tontine</h2>
+      <p>Creer votre premier groupe pour commencer a organiser les cotisations.</p>
+      <a class="btn btn-primary" [routerLink]="['/tontine/new']">Creer une tontine</a>
+    </div>
+  } @else {
+    <div class="entity-card-grid" id="entities">
+      @for (tontine of tontines(); track trackId(tontine)) {
+        <article class="entity-card" data-cy="entityTable">
+          <div class="entity-card__top">
+            <div>
+              <span class="entity-card__label">Tontine #{{ tontine.id }}</span>
+              <h2>{{ tontine.name || 'Tontine sans nom' }}</h2>
+            </div>
+            <span class="status-pill">{{ tontine.frequency || 'Flexible' }}</span>
+          </div>
+
+          <p class="entity-card__description">{{ tontine.description || 'Aucune description renseignee.' }}</p>
+
+          <div class="metric-grid">
+            <div>
+              <span>Cagnotte</span>
+              <strong>{{ tontine.jackpot || 0 }} FCFA</strong>
+            </div>
+            <div>
+              <span>Cotisation</span>
+              <strong>{{ tontine.contributionAmount || 0 }} FCFA</strong>
+            </div>
+            <div>
+              <span>Membres</span>
+              <strong>{{ tontine.userProfiles?.length || 0 }} / {{ tontine.maxMembers || '-' }}</strong>
+            </div>
+          </div>
+
+          <div class="entity-card__meta">
+            <span>Debut: {{ tontine.startDate | formatMediumDate }}</span>
+            <span>Fin: {{ tontine.endDate | formatMediumDate }}</span>
+          </div>
+
+          <div class="entity-card__actions">
+            <a [routerLink]="['/tontine', tontine.id, 'view']" class="btn btn-light btn-sm" data-cy="entityDetailsButton">
+              <fa-icon icon="eye" />
+              Voir
+            </a>
+            <a [routerLink]="['/tontine', tontine.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+              <fa-icon icon="pencil-alt" />
+              Editer
+            </a>
+            <button type="button" (click)="delete(tontine)" class="btn btn-outline-danger btn-sm" data-cy="entityDeleteButton">
+              <fa-icon icon="times" />
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

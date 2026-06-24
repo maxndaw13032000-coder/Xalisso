@@ -1,0 +1,75 @@
+<div class="xa-surface d-flex align-items-center justify-content-center py-5 px-3">
+  <div class="xa-auth-wrap w-100">
+    <div class="text-center mb-4">
+      <span
+        class="bg-brand-soft text-brand rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+        style="width: 56px; height: 56px"
+      >
+        <fa-icon icon="mobile-screen-button" size="lg" />
+      </span>
+      <h1 class="h3 fw-bold mb-1" jhiTranslate="xalissoApp.otp.sendotp.title">Connexion par téléphone</h1>
+      <p class="text-secondary mb-0" jhiTranslate="xalissoApp.otp.sendotp.lead">
+        Entrez votre numéro pour recevoir un code de vérification.
+      </p>
+    </div>
+
+    <div class="xa-card p-4 p-md-4">
+      @if (error()) {
+        <div class="alert alert-danger" role="alert" jhiTranslate="xalissoApp.otp.sendotp.messages.error"></div>
+      }
+      @if (errorPhoneNumberNotFound()) {
+        <div class="alert alert-danger" role="alert" jhiTranslate="xalissoApp.otp.sendotp.messages.phoneNumberNotFound"></div>
+      }
+      @if (success()) {
+        <div class="alert alert-success" role="alert" jhiTranslate="xalissoApp.otp.sendotp.messages.success"></div>
+      }
+
+      <form [formGroup]="sendotpForm" (ngSubmit)="sendOtp()" (input)="clearErrors()">
+        <div class="mb-3">
+          <label for="indicative" class="form-label" jhiTranslate="xalissoApp.otp.sendotp.fields.indicative">Indicatif</label>
+          <select id="indicative" class="form-select form-select-lg" formControlName="indicative" (change)="onCountryChange($event)">
+            @for (country of countries; track country.code) {
+              <option [value]="country.code">{{ country.name }} ({{ country.code }})</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label for="phoneNumber" class="form-label" jhiTranslate="xalissoApp.otp.sendotp.fields.phoneNumber">Numéro</label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text bg-white text-secondary">{{ indicativeCtrl.value }}</span>
+            <input
+              type="tel"
+              inputmode="numeric"
+              id="phoneNumber"
+              formControlName="phoneNumber"
+              placeholder="{{ 'global.form.phoneNumber.placeholder' | translate }}"
+              class="form-control"
+              [class.is-invalid]="phoneCtrl.invalid && phoneCtrl.touched"
+              autocomplete="tel-national"
+            />
+          </div>
+          @if (phoneCtrl.invalid && phoneCtrl.touched) {
+            <div class="text-danger small mt-1" jhiTranslate="xalissoApp.otp.sendotp.validation.phoneNumber.pattern">Numéro invalide.</div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="loading()">
+          @if (loading()) {
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <span jhiTranslate="xalissoApp.otp.sendotp.buttons.sending">Envoi en cours…</span>
+          } @else {
+            <span jhiTranslate="xalissoApp.otp.sendotp.buttons.send">Recevoir le code</span>
+          }
+        </button>
+      </form>
+    </div>
+
+    <p class="text-center text-secondary small mt-4 mb-0">
+      <a routerLink="/">
+        <fa-icon icon="arrow-left" class="me-1" />
+        <span jhiTranslate="xalissoApp.otp.sendotp.back">Retour à l'accueil</span>
+      </a>
+    </p>
+  </div>
+</div>

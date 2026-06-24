@@ -1,0 +1,268 @@
+<nav data-cy="navbar" class="navbar app-navbar navbar-dark navbar-expand-md sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand logo" routerLink="/" (click)="collapseNavbar()">
+      <span class="logo-img"></span>
+      <span class="navbar-title fw-bold" jhiTranslate="global.title">Xalisso</span>
+      <span class="navbar-version d-none d-sm-inline">{{ version }}</span>
+    </a>
+
+    <button
+      class="navbar-toggler d-lg-none"
+      type="button"
+      aria-controls="navbarResponsive"
+      [attr.aria-expanded]="!isNavbarCollapsed()"
+      aria-label="Toggle navigation"
+      (click)="isNavbarCollapsed.update(isNavbarCollapsed => !isNavbarCollapsed)"
+    >
+      <fa-icon icon="bars" />
+    </button>
+
+    <div class="navbar-collapse collapse" id="navbarResponsive" [ngbCollapse]="isNavbarCollapsed()" [class.pb-3]="!isNavbarCollapsed()">
+      <ul class="navbar-nav ms-auto align-items-md-center">
+        <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link" routerLink="/" (click)="collapseNavbar()">
+            <fa-icon icon="home" />
+            <span jhiTranslate="global.menu.home">Accueil</span>
+          </a>
+        </li>
+
+        @if (account() !== null) {
+          <li class="nav-item" routerLinkActive="active">
+            <a class="nav-link" routerLink="/tontine" (click)="collapseNavbar()">
+              <fa-icon icon="piggy-bank" />
+              <span>Tontines</span>
+            </a>
+          </li>
+          <li class="nav-item" routerLinkActive="active">
+            <a class="nav-link" routerLink="/transaction" (click)="collapseNavbar()">
+              <fa-icon icon="money-bill-wave" />
+              <span>Paiements</span>
+            </a>
+          </li>
+          <li class="nav-item" routerLinkActive="active">
+            <a class="nav-link" routerLink="/notification" (click)="collapseNavbar()">
+              <fa-icon icon="bell" />
+              <span>Alertes</span>
+            </a>
+          </li>
+
+          <li ngbDropdown class="nav-item dropdown pointer" display="dynamic" routerLinkActive="active" data-cy="entity">
+            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="entity-menu">
+              <fa-icon icon="th-list" />
+              <span>Plus</span>
+            </a>
+            <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="entity-menu">
+              <li>
+                <a class="dropdown-item" routerLink="/tontine-membership" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="users" [fixedWidth]="true" />
+                  <span>Membres</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="/payout" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="money-bill-wave" [fixedWidth]="true" />
+                  <span>Versements</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="/kyc" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="shield-halved" [fixedWidth]="true" />
+                  <span>KYC</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="/user-profile" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="user" [fixedWidth]="true" />
+                  <span>Profils</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        }
+
+        <li
+          *jhiHasAnyAuthority="'ROLE_ADMIN'"
+          ngbDropdown
+          class="nav-item dropdown pointer"
+          display="dynamic"
+          routerLinkActive="active"
+          data-cy="adminMenu"
+        >
+          <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="admin-menu">
+            <fa-icon icon="users-cog" />
+            <span jhiTranslate="global.menu.admin.main">Administration</span>
+          </a>
+          <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="admin-menu">
+            <li>
+              <a class="dropdown-item" routerLink="/user-management" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="users" [fixedWidth]="true" />
+                <span jhiTranslate="userManagement.home.title">User Management</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/metrics" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="tachometer-alt" [fixedWidth]="true" />
+                <span jhiTranslate="global.menu.admin.metrics">Metriques</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/health" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="heart" [fixedWidth]="true" />
+                <span jhiTranslate="global.menu.admin.health">Diagnostics</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/configuration" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="cogs" [fixedWidth]="true" />
+                <span jhiTranslate="global.menu.admin.configuration">Configuration</span>
+              </a>
+            </li>
+            @if (openAPIEnabled()) {
+              <li>
+                <a class="dropdown-item" routerLink="/admin/docs" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="book" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.admin.apidocs">API</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </li>
+
+        @if (languages && languages.length > 1) {
+          <li ngbDropdown class="nav-item dropdown pointer" display="dynamic">
+            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="languagesnavBarDropdown">
+              <fa-icon icon="flag" />
+              <span jhiTranslate="global.menu.language">Langue</span>
+            </a>
+            <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="languagesnavBarDropdown">
+              @for (language of languages; track $index) {
+                <li>
+                  <a
+                    class="dropdown-item"
+                    [jhiActiveMenu]="language"
+                    href="javascript:void(0);"
+                    (click)="changeLanguage(language); collapseNavbar()"
+                  >
+                    {{ language | findLanguageFromKey }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </li>
+        }
+
+        <li ngbDropdown class="nav-item dropdown pointer" display="dynamic" routerLinkActive="active" data-cy="accountMenu">
+          @let accountRef = account();
+          <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="account-menu">
+            @if (!accountRef?.imageUrl) {
+              <fa-icon icon="user" />
+              <span jhiTranslate="global.menu.account.main">Compte</span>
+            } @else {
+              <img [src]="accountRef!.imageUrl" class="profile-image rounded-circle" alt="Avatar" />
+            }
+          </a>
+          <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="account-menu">
+            @if (accountRef !== null) {
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/account/settings"
+                  routerLinkActive="active"
+                  (click)="collapseNavbar()"
+                  data-cy="settings"
+                >
+                  <fa-icon icon="wrench" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.account.settings">Profil</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/account/password"
+                  routerLinkActive="active"
+                  (click)="collapseNavbar()"
+                  data-cy="passwordItem"
+                >
+                  <fa-icon icon="lock" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.account.password">Mot de passe</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" (click)="logout()" id="logout" data-cy="logout">
+                  <fa-icon icon="sign-out-alt" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.account.logout">Deconnexion</span>
+                </a>
+              </li>
+            } @else {
+              <li>
+                <a class="dropdown-item" (click)="login()" id="login" data-cy="login">
+                  <fa-icon icon="sign-in-alt" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.account.login">S'authentifier</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/account/register"
+                  routerLinkActive="active"
+                  (click)="collapseNavbar()"
+                  data-cy="register"
+                >
+                  <fa-icon icon="user-plus" [fixedWidth]="true" />
+                  <span jhiTranslate="global.menu.account.register">Creer un compte</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+@if (account() !== null) {
+  <nav class="mobile-tabbar d-md-none" aria-label="Navigation principale mobile">
+    <div class="mobile-tabbar__items">
+      <a
+        class="mobile-tabbar__item"
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="collapseNavbar()"
+      >
+        <div class="mobile-tabbar__icon">
+          <fa-icon icon="home" />
+        </div>
+        <span jhiTranslate="global.menu.home">Accueil</span>
+      </a>
+
+      <a class="mobile-tabbar__item" routerLink="/tontine" routerLinkActive="active" (click)="collapseNavbar()">
+        <div class="mobile-tabbar__icon">
+          <fa-icon icon="list" />
+        </div>
+        <span>Tontines</span>
+      </a>
+
+      <a class="mobile-tabbar__create" routerLink="/tontine/new" aria-label="Creer une tontine" (click)="collapseNavbar()">
+        <div class="mobile-tabbar__create-icon">
+          <fa-icon icon="plus" />
+        </div>
+        <span>Creer</span>
+      </a>
+
+      <a class="mobile-tabbar__item" routerLink="/transaction" routerLinkActive="active" (click)="collapseNavbar()">
+        <div class="mobile-tabbar__icon">
+          <fa-icon icon="money-bill-wave" />
+        </div>
+        <span>Paiements</span>
+      </a>
+
+      <a class="mobile-tabbar__item" routerLink="/notification" routerLinkActive="active" (click)="collapseNavbar()">
+        <div class="mobile-tabbar__icon">
+          <fa-icon icon="bell" />
+        </div>
+        <span>Alertes</span>
+      </a>
+    </div>
+  </nav>
+}

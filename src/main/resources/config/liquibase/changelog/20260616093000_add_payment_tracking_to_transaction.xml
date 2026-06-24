@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20260616093000-1" author="codex">
+        <addColumn tableName="transaction">
+            <column name="provider_payment_id" type="varchar(255)"/>
+            <column name="webhook_event_id" type="varchar(255)"/>
+            <column name="paid_at" type="${datetimeType}"/>
+            <column name="receipt_number" type="varchar(255)"/>
+            <column name="receipt_content" type="varchar(10000)"/>
+        </addColumn>
+
+        <addUniqueConstraint
+            tableName="transaction"
+            columnNames="reference"
+            constraintName="ux_transaction__reference"/>
+
+        <addUniqueConstraint
+            tableName="transaction"
+            columnNames="webhook_event_id"
+            constraintName="ux_transaction__webhook_event_id"/>
+    </changeSet>
+</databaseChangeLog>

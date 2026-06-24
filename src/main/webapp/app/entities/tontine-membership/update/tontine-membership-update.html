@@ -1,0 +1,87 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-tontine-membership-heading"
+        data-cy="TontineMembershipCreateUpdateHeading"
+        jhiTranslate="xalissoApp.tontineMembership.home.createOrEditLabel"
+      >
+        Créer ou éditer un Tontine Membership
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_drawOrder" jhiTranslate="xalissoApp.tontineMembership.drawOrder">Draw Order</label>
+          <input type="number" class="form-control" name="drawOrder" id="field_drawOrder" data-cy="drawOrder" formControlName="drawOrder" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_joinedAt" jhiTranslate="xalissoApp.tontineMembership.joinedAt">Joined At</label>
+          <div class="d-flex">
+            <input
+              id="field_joinedAt"
+              data-cy="joinedAt"
+              type="datetime-local"
+              class="form-control"
+              name="joinedAt"
+              formControlName="joinedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_user" jhiTranslate="xalissoApp.tontineMembership.user">User</label>
+          <select class="form-control" id="field_user" data-cy="user" name="user" formControlName="user" [compareWith]="compareUserProfile">
+            <option [ngValue]="null"></option>
+            @for (userProfileOption of userProfilesSharedCollection(); track $index) {
+              <option [ngValue]="userProfileOption">{{ userProfileOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_tontine" jhiTranslate="xalissoApp.tontineMembership.tontine">Tontine</label>
+          <select
+            class="form-control"
+            id="field_tontine"
+            data-cy="tontine"
+            name="tontine"
+            formControlName="tontine"
+            [compareWith]="compareTontine"
+          >
+            <option [ngValue]="null"></option>
+            @for (tontineOption of tontinesSharedCollection(); track $index) {
+              <option [ngValue]="tontineOption">{{ tontineOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

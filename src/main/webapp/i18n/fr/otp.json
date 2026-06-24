@@ -1,0 +1,95 @@
+{
+  "xalissoApp": {
+    "otp": {
+      "home": {
+        "title": "Otps",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Otp",
+        "createOrEditLabel": "Créer ou éditer un Otp",
+        "notFound": "Aucun Otp trouvé"
+      },
+      "verifyotp": {
+        "title": "Vérification du code",
+        "lead": "Saisissez le code envoyé au",
+        "noCode": "Vous n'avez pas reçu de code ?",
+        "resendIn": "Renvoyer dans",
+        "fields": {
+          "phoneNumber": "Numéro de téléphone",
+          "indicative": "Indicatif",
+          "otp": "Code de vérification"
+        },
+        "messages": {
+          "otpInvalidOrExpired": "Code invalide ou expiré. Veuillez réessayer.",
+          "success": "Code vérifié avec succès !",
+          "error": "Une erreur est survenue lors de la vérification. Veuillez réessayer.",
+          "phoneNumberNotFound": "Aucun profil trouvé pour ce numéro. Veuillez vérifier et réessayer.",
+          "otpResent": "Un nouveau code vous a été envoyé !",
+          "otpResendError": "Une erreur est survenue lors du renvoi du code. Veuillez réessayer.",
+          "otpSent": "Code envoyé ! Veuillez vérifier votre téléphone.",
+          "otpSentError": "Une erreur est survenue lors de l'envoi du code. Veuillez réessayer."
+        },
+        "validation": {
+          "phoneNumber": {
+            "required": "Le numéro de téléphone est requis.",
+            "pattern": "Le numéro de téléphone doit être au format valide."
+          },
+          "indicative": {
+            "required": "L'indicatif est requis."
+          },
+          "otp": {
+            "required": "Le code est requis.",
+            "pattern": "Le code doit comporter 4 chiffres."
+          }
+        },
+        "buttons": {
+          "verify": "Vérifier",
+          "verifying": "Vérification…",
+          "resend": "Renvoyer le code"
+        }
+      },
+      "sendotp": {
+        "title": "Connexion par téléphone",
+        "lead": "Entrez votre numéro pour recevoir un code de vérification.",
+        "back": "Retour à l'accueil",
+        "fields": {
+          "phoneNumber": "Numéro de téléphone",
+          "indicative": "Indicatif"
+        },
+        "messages": {
+          "success": "Code envoyé ! Veuillez vérifier votre téléphone.",
+          "error": "Une erreur est survenue lors de l'envoi du code. Veuillez réessayer.",
+          "otpInvalidOrExpired": "Code invalide ou expiré. Veuillez réessayer.",
+          "phoneNumberNotFound": "Aucun profil trouvé pour ce numéro. Veuillez vérifier et réessayer."
+        },
+        "validation": {
+          "phoneNumber": {
+            "required": "Le numéro de téléphone est requis.",
+            "pattern": "Le numéro doit comporter 9 chiffres."
+          },
+          "indicative": {
+            "required": "L'indicatif est requis."
+          }
+        },
+        "buttons": {
+          "send": "Recevoir le code",
+          "sending": "Envoi en cours…"
+        }
+      },
+      "created": "Un nouveau Otp a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Otp avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Otp avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Otp {{ id }} ?"
+      },
+      "detail": {
+        "title": "Otp"
+      },
+      "id": "ID",
+      "phoneNumber": "Phone Number",
+      "indicative": "Indicative",
+      "code": "Code",
+      "expirationDate": "Expiration Date",
+      "userProfile": "User Profile"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+.register-page {
+  background: linear-gradient(135deg, #f4fff7, #e9f9ef);
+  min-height: 100vh;
+}
+
+form {
+  border: 1px solid rgba(25, 135, 84, 0.15);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #198754;
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+}

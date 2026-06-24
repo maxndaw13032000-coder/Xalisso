@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "changelogDate": "20260521215249"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "idCardNumber",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "idCardRecto",
+      "fieldType": "ImageBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "idCardVerso",
+      "fieldType": "ImageBlob",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Kyc",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

@@ -1,0 +1,76 @@
+<section class="app-page">
+  <header class="app-page__header" id="page-heading" data-cy="UserProfileHeading">
+    <div>
+      <span class="app-page__eyebrow">Communautes</span>
+      <h1>Profils membres</h1>
+      <p>Controlez les numeros, statuts de verification et rattachements aux tontines.</p>
+    </div>
+    <div class="app-page__actions">
+      <button class="btn btn-light" type="button" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        Actualiser
+      </button>
+      <a id="jh-create-entity" data-cy="entityCreateButton" class="btn btn-primary" [routerLink]="['/user-profile/new']">
+        <fa-icon icon="plus" />
+        Ajouter
+      </a>
+    </div>
+  </header>
+
+  <jhi-alert-error />
+  <jhi-alert />
+
+  @if (userProfiles().length === 0) {
+    <div class="empty-state" id="no-result">
+      <fa-icon icon="users" />
+      <h2>Aucun profil</h2>
+      <p>Ajoutez un membre pour commencer a organiser vos groupes.</p>
+      <a class="btn btn-primary" [routerLink]="['/user-profile/new']">Ajouter un profil</a>
+    </div>
+  } @else {
+    <div class="entity-card-grid" id="entities">
+      @for (profile of userProfiles(); track trackId(profile)) {
+        <article class="entity-card entity-card--compact" data-cy="entityTable">
+          <div class="entity-card__top">
+            <div>
+              <span class="entity-card__label">Profil #{{ profile.id }}</span>
+              <h2>{{ profile.indicative || '+221' }} {{ profile.phoneNumber || 'Numero absent' }}</h2>
+            </div>
+            <span class="status-pill" [class.status-pill--success]="profile.isVerify && profile.isKycVerified">
+              {{ profile.isVerify && profile.isKycVerified ? 'Verifie' : 'A verifier' }}
+            </span>
+          </div>
+
+          <div class="metric-grid">
+            <div>
+              <span>Genre</span>
+              <strong>{{ profile.gender || '-' }}</strong>
+            </div>
+            <div>
+              <span>KYC</span>
+              <strong>{{ profile.isKycVerified ? 'Valide' : 'Non valide' }}</strong>
+            </div>
+            <div>
+              <span>Tontines</span>
+              <strong>{{ profile.tontines?.length || 0 }}</strong>
+            </div>
+          </div>
+
+          <div class="entity-card__actions">
+            <a [routerLink]="['/user-profile', profile.id, 'view']" class="btn btn-light btn-sm" data-cy="entityDetailsButton">
+              <fa-icon icon="eye" />
+              Voir
+            </a>
+            <a [routerLink]="['/user-profile', profile.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+              <fa-icon icon="pencil-alt" />
+              Editer
+            </a>
+            <button type="button" (click)="delete(profile)" class="btn btn-outline-danger btn-sm" data-cy="entityDeleteButton">
+              <fa-icon icon="times" />
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

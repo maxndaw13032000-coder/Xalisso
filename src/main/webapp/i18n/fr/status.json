@@ -1,0 +1,10 @@
+{
+  "xalissoApp": {
+    "Status": {
+      "null": "",
+      "DONE": "DONE",
+      "ERROR": "ERROR",
+      "PENDING": "PENDING"
+    }
+  }
+}

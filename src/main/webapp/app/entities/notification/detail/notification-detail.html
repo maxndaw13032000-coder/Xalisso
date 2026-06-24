@@ -1,0 +1,61 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (notification(); as notificationRef) {
+      <div>
+        <h2 data-cy="notificationDetailsHeading"><span jhiTranslate="xalissoApp.notification.detail.title">Notification</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ notificationRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.notification.title">Title</span></dt>
+          <dd>
+            <span>{{ notificationRef.title }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.notification.content">Content</span></dt>
+          <dd>
+            <span>{{ notificationRef.content }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.notification.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'xalissoApp.Type.' + (notificationRef.type ?? 'null')">{{
+              { null: '', SMS: 'SMS', PUSH: 'PUSH', IN_APP: 'IN_APP' }[notificationRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.notification.isRead">Is Read</span></dt>
+          <dd>
+            <span>{{ notificationRef.isRead }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.notification.createdAt">Created At</span></dt>
+          <dd>
+            <span>{{ notificationRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.notification.user">User</span></dt>
+          <dd>
+            @for (user of notificationRef.users; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/user-profile', user.id, 'view']">{{ user?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/notification', notificationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (tontineMembership(); as tontineMembershipRef) {
+      <div>
+        <h2 data-cy="tontineMembershipDetailsHeading">
+          <span jhiTranslate="xalissoApp.tontineMembership.detail.title">Tontine Membership</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ tontineMembershipRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontineMembership.drawOrder">Draw Order</span></dt>
+          <dd>
+            <span>{{ tontineMembershipRef.drawOrder }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontineMembership.joinedAt">Joined At</span></dt>
+          <dd>
+            <span>{{ tontineMembershipRef.joinedAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontineMembership.user">User</span></dt>
+          <dd>
+            @if (tontineMembership()!.user) {
+              <div>
+                <a [routerLink]="['/user-profile', tontineMembership()!.user?.id, 'view']">{{ tontineMembershipRef.user?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontineMembership.tontine">Tontine</span></dt>
+          <dd>
+            @if (tontineMembership()!.tontine) {
+              <div>
+                <a [routerLink]="['/tontine', tontineMembership()!.tontine?.id, 'view']">{{ tontineMembershipRef.tontine?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/tontine-membership', tontineMembershipRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

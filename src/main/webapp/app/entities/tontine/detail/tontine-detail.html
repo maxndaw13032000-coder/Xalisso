@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (tontine(); as tontineRef) {
+      <div>
+        <h2 data-cy="tontineDetailsHeading"><span jhiTranslate="xalissoApp.tontine.detail.title">Tontine</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ tontineRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontine.name">Name</span></dt>
+          <dd>
+            <span>{{ tontineRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontine.jackpot">Jackpot</span></dt>
+          <dd>
+            <span>{{ tontineRef.jackpot }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontine.contributionAmount">Contribution Amount</span></dt>
+          <dd>
+            <span>{{ tontineRef.contributionAmount }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontine.description">Description</span></dt>
+          <dd>
+            <span>{{ tontineRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontine.maxMembers">Max Members</span></dt>
+          <dd>
+            <span>{{ tontineRef.maxMembers }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontine.frequency">Frequency</span></dt>
+          <dd>
+            <span [jhiTranslate]="'xalissoApp.Frequency.' + (tontineRef.frequency ?? 'null')">{{
+              { null: '', DAILY: 'DAILY', WEEKLY: 'WEEKLY', MONTHLY: 'MONTHLY', ANNUAL: 'ANNUAL' }[tontineRef.frequency ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontine.startDate">Start Date</span></dt>
+          <dd>
+            <span>{{ tontineRef.startDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontine.endDate">End Date</span></dt>
+          <dd>
+            <span>{{ tontineRef.endDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontine.userProfile">User Profile</span></dt>
+          <dd>
+            @for (userProfile of tontineRef.userProfiles; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/user-profile', userProfile.id, 'view']">{{ userProfile?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.tontine.transaction">Transaction</span></dt>
+          <dd>
+            @for (transaction of tontineRef.transactions; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/transaction', transaction.id, 'view']">{{ transaction?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/tontine', tontineRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

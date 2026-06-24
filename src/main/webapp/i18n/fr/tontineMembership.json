@@ -1,0 +1,27 @@
+{
+  "xalissoApp": {
+    "tontineMembership": {
+      "home": {
+        "title": "TontineMemberships",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Tontine Membership",
+        "createOrEditLabel": "Créer ou éditer un Tontine Membership",
+        "notFound": "Aucun Tontine Membership trouvé"
+      },
+      "created": "Un nouveau Tontine Membership a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Tontine Membership avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Tontine Membership avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Tontine Membership {{ id }} ?"
+      },
+      "detail": {
+        "title": "Tontine Membership"
+      },
+      "id": "ID",
+      "drawOrder": "Draw Order",
+      "joinedAt": "Joined At",
+      "user": "User",
+      "tontine": "Tontine"
+    }
+  }
+}

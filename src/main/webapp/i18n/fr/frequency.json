@@ -1,0 +1,11 @@
+{
+  "xalissoApp": {
+    "Frequency": {
+      "null": "",
+      "DAILY": "Quotidienne",
+      "WEEKLY": "Hebdomadaire",
+      "MONTHLY": "Mensuelle",
+      "ANNUAL": "Annuelle"
+    }
+  }
+}

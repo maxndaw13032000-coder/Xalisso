@@ -1,0 +1,76 @@
+<section class="app-page">
+  <header class="app-page__header" id="page-heading" data-cy="KycHeading">
+    <div>
+      <span class="app-page__eyebrow">Verification</span>
+      <h1>KYC</h1>
+      <p>Centralisez les documents d'identite necessaires a la securite des tontines.</p>
+    </div>
+    <div class="app-page__actions">
+      <button class="btn btn-light" type="button" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        Actualiser
+      </button>
+      <a id="jh-create-entity" data-cy="entityCreateButton" class="btn btn-primary" [routerLink]="['/kyc/new']">
+        <fa-icon icon="plus" />
+        Ajouter
+      </a>
+    </div>
+  </header>
+
+  <jhi-alert-error />
+  <jhi-alert />
+
+  @if (kycs().length === 0) {
+    <div class="empty-state" id="no-result">
+      <fa-icon icon="shield-halved" />
+      <h2>Aucun dossier KYC</h2>
+      <p>Ajoutez une piece d'identite pour verifier un membre.</p>
+      <a class="btn btn-primary" [routerLink]="['/kyc/new']">Ajouter un KYC</a>
+    </div>
+  } @else {
+    <div class="entity-card-grid" id="entities">
+      @for (kyc of kycs(); track trackId(kyc)) {
+        <article class="entity-card entity-card--compact" data-cy="entityTable">
+          <div class="entity-card__top">
+            <div>
+              <span class="entity-card__label">Dossier #{{ kyc.id }}</span>
+              <h2>{{ kyc.idCardNumber || 'Numero non renseigne' }}</h2>
+            </div>
+            <span class="status-pill" [class.status-pill--success]="kyc.idCardRecto && kyc.idCardVerso">
+              {{ kyc.idCardRecto && kyc.idCardVerso ? 'Complet' : 'A completer' }}
+            </span>
+          </div>
+
+          <div class="document-preview">
+            @if (kyc.idCardRecto) {
+              <button type="button" class="document-preview__item" (click)="openFile(kyc.idCardRecto, kyc.idCardRectoContentType)">
+                <img [src]="'data:' + kyc.idCardRectoContentType + ';base64,' + kyc.idCardRecto" alt="Recto" />
+                <span>Recto</span>
+              </button>
+            }
+            @if (kyc.idCardVerso) {
+              <button type="button" class="document-preview__item" (click)="openFile(kyc.idCardVerso, kyc.idCardVersoContentType)">
+                <img [src]="'data:' + kyc.idCardVersoContentType + ';base64,' + kyc.idCardVerso" alt="Verso" />
+                <span>Verso</span>
+              </button>
+            }
+          </div>
+
+          <div class="entity-card__actions">
+            <a [routerLink]="['/kyc', kyc.id, 'view']" class="btn btn-light btn-sm" data-cy="entityDetailsButton">
+              <fa-icon icon="eye" />
+              Voir
+            </a>
+            <a [routerLink]="['/kyc', kyc.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+              <fa-icon icon="pencil-alt" />
+              Editer
+            </a>
+            <button type="button" (click)="delete(kyc)" class="btn btn-outline-danger btn-sm" data-cy="entityDeleteButton">
+              <fa-icon icon="times" />
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

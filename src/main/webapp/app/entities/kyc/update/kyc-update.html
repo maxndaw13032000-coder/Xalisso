@@ -1,0 +1,168 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-kyc-heading" data-cy="KycCreateUpdateHeading" jhiTranslate="xalissoApp.kyc.home.createOrEditLabel">
+        Créer ou éditer un Kyc
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let idCardNumberRef = editForm.get('idCardNumber')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_idCardNumber" jhiTranslate="xalissoApp.kyc.idCardNumber">Id Card Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="idCardNumber"
+            id="field_idCardNumber"
+            data-cy="idCardNumber"
+            formControlName="idCardNumber"
+          />
+          @if (idCardNumberRef.invalid && (idCardNumberRef.dirty || idCardNumberRef.touched)) {
+            <div>
+              @if (editForm.get('idCardNumber')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let idCardRectoRef = editForm.get('idCardRecto')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_idCardRecto" jhiTranslate="xalissoApp.kyc.idCardRecto">Id Card Recto</label>
+          <div>
+            @if (idCardRectoRef.value) {
+              <img
+                [src]="'data:' + editForm.get('idCardRectoContentType')!.value + ';base64,' + idCardRectoRef.value"
+                style="max-height: 100px"
+                alt="kyc"
+              />
+            }
+            @if (idCardRectoRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('idCardRectoContentType')!.value }}, {{ byteSize(idCardRectoRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="clearInputImage('idCardRecto', 'idCardRectoContentType', 'file_idCardRecto')"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times" />
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_idCardRecto"
+              data-cy="idCardRecto"
+              (change)="setFileData($event, 'idCardRecto', true)"
+              accept="image/*"
+              jhiTranslate="entity.action.addimage"
+            />
+          </div>
+          <input
+            type="hidden"
+            class="form-control"
+            name="idCardRecto"
+            id="field_idCardRecto"
+            data-cy="idCardRecto"
+            formControlName="idCardRecto"
+          />
+          <input
+            type="hidden"
+            class="form-control"
+            name="idCardRectoContentType"
+            id="field_idCardRectoContentType"
+            formControlName="idCardRectoContentType"
+          />
+          @if (idCardRectoRef.invalid && (idCardRectoRef.dirty || idCardRectoRef.touched)) {
+            <div>
+              @if (editForm.get('idCardRecto')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let idCardVersoRef = editForm.get('idCardVerso')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_idCardVerso" jhiTranslate="xalissoApp.kyc.idCardVerso">Id Card Verso</label>
+          <div>
+            @if (idCardVersoRef.value) {
+              <img
+                [src]="'data:' + editForm.get('idCardVersoContentType')!.value + ';base64,' + idCardVersoRef.value"
+                style="max-height: 100px"
+                alt="kyc"
+              />
+            }
+            @if (idCardVersoRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('idCardVersoContentType')!.value }}, {{ byteSize(idCardVersoRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="clearInputImage('idCardVerso', 'idCardVersoContentType', 'file_idCardVerso')"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times" />
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_idCardVerso"
+              data-cy="idCardVerso"
+              (change)="setFileData($event, 'idCardVerso', true)"
+              accept="image/*"
+              jhiTranslate="entity.action.addimage"
+            />
+          </div>
+          <input
+            type="hidden"
+            class="form-control"
+            name="idCardVerso"
+            id="field_idCardVerso"
+            data-cy="idCardVerso"
+            formControlName="idCardVerso"
+          />
+          <input
+            type="hidden"
+            class="form-control"
+            name="idCardVersoContentType"
+            id="field_idCardVersoContentType"
+            formControlName="idCardVersoContentType"
+          />
+          @if (idCardVersoRef.invalid && (idCardVersoRef.dirty || idCardVersoRef.touched)) {
+            <div>
+              @if (editForm.get('idCardVerso')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

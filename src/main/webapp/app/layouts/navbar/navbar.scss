@@ -1,0 +1,129 @@
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import '../../../content/scss/bootstrap-variables';
+
+/* ==========================================================================
+Navbar
+========================================================================== */
+
+.navbar-version {
+  font-size: 0.65em;
+  color: $navbar-dark-color;
+}
+
+.profile-image {
+  height: 1.75em;
+  width: 1.75em;
+}
+
+.app-navbar {
+  background: rgba($xa-ink, 0.98);
+  border-bottom: 1px solid rgba(#fff, 0.08);
+  box-shadow: 0 10px 30px -24px rgba($xa-ink, 0.75);
+  padding: 0.2rem 1rem;
+
+  a.nav-link {
+    font-weight: 400;
+  }
+}
+
+/* ==========================================================================
+Logo styles
+========================================================================== */
+.logo-img {
+  height: 45px;
+  width: 45px;
+  display: inline-block;
+  vertical-align: middle;
+  background: url('/content/images/logo-jhipster.png') no-repeat center center;
+  background-size: contain;
+}
+
+.mobile-tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  padding: 0.45rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
+  background: rgba(#fff, 0.96);
+  border-top: 1px solid rgba($xa-ink, 0.08);
+  box-shadow: 0 -18px 40px -28px rgba($xa-ink, 0.7);
+  backdrop-filter: blur(18px);
+}
+
+.mobile-tabbar__items {
+  display: grid;
+  grid-template-columns: 1fr 1fr 72px 1fr 1fr;
+  align-items: end;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.mobile-tabbar__item,
+.mobile-tabbar__create {
+  display: inline-flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: $xa-muted;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.mobile-tabbar__item.active,
+.mobile-tabbar__item:hover {
+  color: $xa-green-dark;
+}
+
+.mobile-tabbar__icon {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 999px;
+}
+
+.mobile-tabbar__item.active .mobile-tabbar__icon {
+  background: $xa-green-soft;
+}
+
+.mobile-tabbar__create {
+  color: $xa-green-dark;
+  transform: translateY(-0.45rem);
+}
+
+.mobile-tabbar__create-icon {
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  place-items: center;
+  color: #fff;
+  border: 4px solid #fff;
+  border-radius: 999px;
+  background: $xa-green;
+  box-shadow: 0 16px 30px -18px rgba($xa-ink, 0.85);
+}
+
+@media (max-width: 767.98px) {
+  .app-navbar {
+    border-radius: 0 0 18px 18px;
+  }
+
+  .navbar-collapse {
+    padding-top: 0.75rem;
+  }
+
+  .navbar-nav {
+    gap: 0.2rem;
+  }
+
+  .navbar .dropdown-menu {
+    border: 0;
+    border-radius: 0.85rem;
+    box-shadow: none;
+  }
+}

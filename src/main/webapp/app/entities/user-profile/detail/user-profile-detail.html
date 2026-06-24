@@ -1,0 +1,80 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (userProfile(); as userProfileRef) {
+      <div>
+        <h2 data-cy="userProfileDetailsHeading"><span jhiTranslate="xalissoApp.userProfile.detail.title">User Profile</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ userProfileRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.userProfile.phoneNumber">Phone Number</span></dt>
+          <dd>
+            <span>{{ userProfileRef.phoneNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.userProfile.indicative">Indicative</span></dt>
+          <dd>
+            <span>{{ userProfileRef.indicative }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.userProfile.gender">Gender</span></dt>
+          <dd>
+            <span>{{ userProfileRef.gender }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.userProfile.isVerify">Is Verify</span></dt>
+          <dd>
+            <span>{{ userProfileRef.isVerify }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.userProfile.isKycVerified">Is Kyc Verified</span></dt>
+          <dd>
+            <span>{{ userProfileRef.isKycVerified }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.userProfile.user">User</span></dt>
+          <dd>
+            <span>{{ userProfileRef.user?.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.userProfile.kyc">Kyc</span></dt>
+          <dd>
+            @if (userProfile()!.kyc) {
+              <div>
+                <a [routerLink]="['/kyc', userProfile()!.kyc?.id, 'view']">{{ userProfileRef.kyc?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.userProfile.tontine">Tontine</span></dt>
+          <dd>
+            @for (tontine of userProfileRef.tontines; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/tontine', tontine.id, 'view']">{{ tontine?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.userProfile.notification">Notification</span></dt>
+          <dd>
+            @for (notification of userProfileRef.notifications; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/notification', notification.id, 'view']">{{ notification?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/user-profile', userProfileRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

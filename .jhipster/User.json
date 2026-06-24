@@ -1,0 +1,13 @@
+{
+  "annotations": {
+    "changelogDate": "20260521215246"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "entityTableName": "jhi_user",
+  "fields": [],
+  "name": "User",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

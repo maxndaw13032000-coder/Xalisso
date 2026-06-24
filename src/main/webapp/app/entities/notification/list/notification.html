@@ -1,0 +1,63 @@
+<section class="app-page">
+  <header class="app-page__header" id="page-heading" data-cy="NotificationHeading">
+    <div>
+      <span class="app-page__eyebrow">Messages</span>
+      <h1>Notifications</h1>
+      <p>Rappels de cotisation, confirmations et informations importantes.</p>
+    </div>
+    <div class="app-page__actions">
+      <button class="btn btn-light" type="button" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        Actualiser
+      </button>
+      <a id="jh-create-entity" data-cy="entityCreateButton" class="btn btn-primary" [routerLink]="['/notification/new']">
+        <fa-icon icon="plus" />
+        Creer
+      </a>
+    </div>
+  </header>
+
+  <jhi-alert-error />
+  <jhi-alert />
+
+  @if (notifications().length === 0) {
+    <div class="empty-state" id="no-result">
+      <fa-icon icon="bell" />
+      <h2>Aucune notification</h2>
+      <p>Les alertes importantes apparaitront ici.</p>
+      <a class="btn btn-primary" [routerLink]="['/notification/new']">Creer une notification</a>
+    </div>
+  } @else {
+    <div class="feed-list" id="entities">
+      @for (notification of notifications(); track trackId(notification)) {
+        <article class="feed-item" data-cy="entityTable" [class.feed-item--unread]="!notification.isRead">
+          <span class="feed-item__icon"><fa-icon icon="bell" /></span>
+          <div class="feed-item__body">
+            <div class="feed-item__top">
+              <h2>{{ notification.title || 'Notification' }}</h2>
+              <span class="status-pill">{{ notification.type || 'IN_APP' }}</span>
+            </div>
+            <p>{{ notification.content || 'Aucun contenu.' }}</p>
+            <div class="entity-card__meta">
+              <span>{{ notification.createdAt | formatMediumDatetime }}</span>
+              <span>{{ notification.users?.length || 0 }} destinataire(s)</span>
+            </div>
+            <div class="entity-card__actions">
+              <a [routerLink]="['/notification', notification.id, 'view']" class="btn btn-light btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye" />
+                Voir
+              </a>
+              <a [routerLink]="['/notification', notification.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt" />
+                Editer
+              </a>
+              <button type="button" (click)="delete(notification)" class="btn btn-outline-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times" />
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

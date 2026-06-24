@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "Xalisso",
+    "hero": {
+      "badge": "Épargne collective, simplifiée",
+      "title": "Gérez vos tontines en toute confiance",
+      "subtitle": "Cotisations, tirages et versements sécurisés pour votre cercle d'épargne."
+    },
+    "logged": {
+      "message": "Vous êtes connecté en tant que « {{username}} »."
+    },
+    "cta": {
+      "start": "C'est parti",
+      "signin": "Se connecter",
+      "create": "Créer",
+      "browse": "Mes tontines"
+    },
+    "stats": {
+      "members": "Membres actifs",
+      "tontines": "Tontines créées",
+      "reliability": "Fiabilité des versements"
+    },
+    "preview": {
+      "label": "Cagnotte du tour",
+      "active": "Active",
+      "collected": "Membres ayant cotisé"
+    },
+    "features": {
+      "title": "Tout ce qu'il faut pour votre tontine",
+      "subtitle": "Des outils pensés pour la confiance et la transparence.",
+      "group": {
+        "title": "Gestion de groupe",
+        "text": "Invitez vos membres et suivez les participations en temps réel."
+      },
+      "secure": {
+        "title": "Paiements sécurisés",
+        "text": "Vos cotisations sont protégées et traçables à chaque étape."
+      },
+      "mobile": {
+        "title": "100% mobile",
+        "text": "Connexion par code OTP et gestion depuis votre téléphone."
+      },
+      "track": {
+        "title": "Suivi transparent",
+        "text": "Visualisez les tours, les bénéficiaires et l'historique."
+      }
+    },
+    "steps": {
+      "title": "Comment ça marche",
+      "subtitle": "Lancez votre tontine en trois étapes.",
+      "one": {
+        "title": "Créez votre tontine",
+        "text": "Définissez le montant, la fréquence et le nombre de membres."
+      },
+      "two": {
+        "title": "Invitez vos membres",
+        "text": "Partagez l'accès avec votre cercle de confiance."
+      },
+      "three": {
+        "title": "Cotisez et recevez",
+        "text": "Chacun cotise à son tour et reçoit la cagnotte."
+      }
+    },
+    "final": {
+      "title": "Prêt à démarrer votre tontine ?",
+      "subtitle": "Rejoignez des milliers d'épargnants qui font confiance à Xalisso."
+    }
+  }
+}

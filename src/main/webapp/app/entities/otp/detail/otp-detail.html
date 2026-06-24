@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (otp(); as otpRef) {
+      <div>
+        <h2 data-cy="otpDetailsHeading"><span jhiTranslate="xalissoApp.otp.detail.title">Otp</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ otpRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.otp.phoneNumber">Phone Number</span></dt>
+          <dd>
+            <span>{{ otpRef.phoneNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.otp.indicative">Indicative</span></dt>
+          <dd>
+            <span>{{ otpRef.indicative }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.otp.code">Code</span></dt>
+          <dd>
+            <span>{{ otpRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.otp.expirationDate">Expiration Date</span></dt>
+          <dd>
+            <span>{{ otpRef.expirationDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.otp.userProfile">User Profile</span></dt>
+          <dd>
+            @if (otp()!.userProfile) {
+              <div>
+                <a [routerLink]="['/user-profile', otp()!.userProfile?.id, 'view']">{{ otpRef.userProfile?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/otp', otpRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

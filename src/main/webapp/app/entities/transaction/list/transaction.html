@@ -1,0 +1,77 @@
+<section class="app-page">
+  <header class="app-page__header" id="page-heading" data-cy="TransactionHeading">
+    <div>
+      <span class="app-page__eyebrow">Paiements</span>
+      <h1>Transactions</h1>
+      <p>Controlez les cotisations, les statuts et les justificatifs.</p>
+    </div>
+    <div class="app-page__actions">
+      <button class="btn btn-light" type="button" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        Actualiser
+      </button>
+      <a id="jh-create-entity" data-cy="entityCreateButton" class="btn btn-primary" [routerLink]="['/transaction/new']">
+        <fa-icon icon="plus" />
+        Ajouter
+      </a>
+    </div>
+  </header>
+
+  <jhi-alert-error />
+  <jhi-alert />
+
+  @if (transactions().length === 0) {
+    <div class="empty-state" id="no-result">
+      <fa-icon icon="money-bill-wave" />
+      <h2>Aucune transaction</h2>
+      <p>Les paiements suivis apparaitront ici.</p>
+      <a class="btn btn-primary" [routerLink]="['/transaction/new']">Ajouter un paiement</a>
+    </div>
+  } @else {
+    <div class="entity-card-grid" id="entities">
+      @for (transaction of transactions(); track trackId(transaction)) {
+        <article class="entity-card entity-card--compact" data-cy="entityTable">
+          <div class="entity-card__top">
+            <div>
+              <span class="entity-card__label">{{ transaction.reference || 'Reference manquante' }}</span>
+              <h2>{{ transaction.contributionAmount || 0 }} FCFA</h2>
+            </div>
+            <span class="status-pill" [class.status-pill--success]="transaction.status === 'DONE'" [class.status-pill--danger]="transaction.status === 'ERROR'">
+              {{ transaction.status || 'PENDING' }}
+            </span>
+          </div>
+
+          <div class="metric-grid metric-grid--two">
+            <div>
+              <span>Operateur</span>
+              <strong>{{ transaction.operator || '-' }}</strong>
+            </div>
+            <div>
+              <span>Date</span>
+              <strong>{{ transaction.createdAt | formatMediumDatetime }}</strong>
+            </div>
+          </div>
+
+          <div class="entity-card__meta">
+            <span>Envoyeur: {{ transaction.sender?.id || '-' }}</span>
+            <span>Receveur: {{ transaction.receiver?.id || '-' }}</span>
+          </div>
+
+          <div class="entity-card__actions">
+            <a [routerLink]="['/transaction', transaction.id, 'view']" class="btn btn-light btn-sm" data-cy="entityDetailsButton">
+              <fa-icon icon="eye" />
+              Voir
+            </a>
+            <a [routerLink]="['/transaction', transaction.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+              <fa-icon icon="pencil-alt" />
+              Editer
+            </a>
+            <button type="button" (click)="delete(transaction)" class="btn btn-outline-danger btn-sm" data-cy="entityDeleteButton">
+              <fa-icon icon="times" />
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

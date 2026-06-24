@@ -1,0 +1,64 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (kyc(); as kycRef) {
+      <div>
+        <h2 data-cy="kycDetailsHeading"><span jhiTranslate="xalissoApp.kyc.detail.title">Kyc</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ kycRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.kyc.idCardNumber">Id Card Number</span></dt>
+          <dd>
+            <span>{{ kycRef.idCardNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.kyc.idCardRecto">Id Card Recto</span></dt>
+          <dd>
+            @if (kycRef.idCardRecto) {
+              <div>
+                <a (click)="openFile(kycRef.idCardRecto, kycRef.idCardRectoContentType)">
+                  <img
+                    [src]="'data:' + kycRef.idCardRectoContentType + ';base64,' + kycRef.idCardRecto"
+                    style="max-width: 100%"
+                    alt="kyc"
+                  />
+                </a>
+                {{ kycRef.idCardRectoContentType }}, {{ byteSize(kycRef.idCardRecto) }}
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.kyc.idCardVerso">Id Card Verso</span></dt>
+          <dd>
+            @if (kycRef.idCardVerso) {
+              <div>
+                <a (click)="openFile(kycRef.idCardVerso, kycRef.idCardVersoContentType)">
+                  <img
+                    [src]="'data:' + kycRef.idCardVersoContentType + ';base64,' + kycRef.idCardVerso"
+                    style="max-width: 100%"
+                    alt="kyc"
+                  />
+                </a>
+                {{ kycRef.idCardVersoContentType }}, {{ byteSize(kycRef.idCardVerso) }}
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/kyc', kycRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,126 @@
+entity User
+
+entity UserProfile{
+    phoneNumber String required,
+    indicative String required,
+    gender String,
+    isVerify Boolean required,
+    isKycVerified Boolean required
+}
+
+entity Otp{
+	phoneNumber String required,
+    indicative String required,
+    code String required,
+    expirationDate Instant required
+}
+
+entity Kyc{
+	idCardNumber String required,
+    idCardRecto ImageBlob required,
+    idCardVerso ImageBlob required,
+}
+
+entity Tontine{
+	name String required,
+    jackpot BigDecimal required,
+    contributionAmount BigDecimal required,
+    description String,
+    maxMembers Integer required,
+    frequency Frequency required,
+    startDate LocalDate required,
+    endDate LocalDate required
+}
+
+entity Transaction{
+	reference String required,
+	contributionAmount BigDecimal required,
+    operator Operator required,
+    status Status required,
+    createdAt Instant required,
+}
+
+entity Payout{
+	reference String required,
+    amount BigDecimal required,
+    operator Operator required,
+    status Status required,
+    createdAt Instant required
+}
+
+entity Notification{
+	title String required,
+    content String required,
+    type Type required,
+    isRead Boolean required,
+    createdAt Instant required
+}
+
+entity TontineMembership{
+	drawOrder Integer,
+    joinedAt Instant
+}
+
+enum Type{
+	SMS,
+    PUSH,
+    IN_APP
+}
+
+enum Status{
+	DONE,
+    ERROR,
+  	PENDING
+}
+
+enum Operator{
+	WAVE,
+    ORANGE_MONEY
+}
+
+enum Frequency{
+	DAILY,
+    WEEKLY,
+    MONTHLY,
+    ANNUAL
+}
+
+relationship ManyToOne{
+	TontineMembership{user} to UserProfile
+    TontineMembership{tontine} to Tontine
+}
+
+relationship ManyToOne{
+	Payout{beneficiary} to UserProfile
+    Payout{tontine} to Tontine
+}
+
+relationship ManyToMany{
+	Notification{user} to UserProfile
+}
+
+relationship ManyToOne{
+	Transaction{sender} to UserProfile
+    Transaction{receiver} to UserProfile
+}
+
+relationship ManyToMany{
+	Transaction{tontine} to Tontine
+}
+
+relationship ManyToMany{
+	Tontine{userProfile} to UserProfile{tontine}
+}
+
+relationship OneToMany{
+	UserProfile{otp} to Otp{userProfile required}
+}
+
+relationship OneToOne{
+	UserProfile{user} to User
+    UserProfile{kyc} to Kyc
+}
+
+dto * with mapstruct
+service * with serviceClass
+

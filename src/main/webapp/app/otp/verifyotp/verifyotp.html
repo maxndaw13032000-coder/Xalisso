@@ -1,0 +1,90 @@
+<div class="xa-surface d-flex align-items-center justify-content-center py-5 px-3">
+  <div class="xa-auth-wrap w-100">
+    <div class="text-center mb-4">
+      <span
+        class="bg-brand-soft text-brand rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+        style="width: 56px; height: 56px"
+      >
+        <fa-icon icon="shield-halved" size="lg" />
+      </span>
+      <h1 class="h3 fw-bold mb-1" jhiTranslate="xalissoApp.otp.verifyotp.title">Vérification</h1>
+      <p class="text-secondary mb-0">
+        <span jhiTranslate="xalissoApp.otp.verifyotp.lead">Saisissez le code envoyé au</span>
+        <span class="fw-semibold text-dark d-block">{{ maskedPhone() }}</span>
+      </p>
+    </div>
+
+    <div class="xa-card p-4">
+      @if (success()) {
+        <div class="alert alert-success" role="alert" jhiTranslate="xalissoApp.otp.verifyotp.messages.success"></div>
+      }
+      @if (otpInvalidOrExpired() && !success()) {
+        <div class="alert alert-danger" role="alert" jhiTranslate="xalissoApp.otp.verifyotp.messages.otpInvalidOrExpired"></div>
+      }
+      @if (error() && !success()) {
+        <div class="alert alert-danger" role="alert" jhiTranslate="xalissoApp.otp.verifyotp.messages.error"></div>
+      }
+      @if (errorPhoneNumberNotFound() && !success()) {
+        <div class="alert alert-danger" role="alert" jhiTranslate="xalissoApp.otp.verifyotp.messages.phoneNumberNotFound"></div>
+      }
+      @if (successResend() && !success()) {
+        <div class="alert alert-success" role="alert" jhiTranslate="xalissoApp.otp.verifyotp.messages.otpResent"></div>
+      }
+
+      <form [formGroup]="verifyotpForm" (ngSubmit)="verifyOtp()">
+        <label class="form-label d-block text-center" jhiTranslate="xalissoApp.otp.verifyotp.fields.otp">Code de vérification</label>
+
+        <div class="d-flex justify-content-center gap-2 gap-sm-3 mb-2" (paste)="onPaste($event)">
+          @for (d of digits; track $index) {
+            <input
+              #otpInput
+              type="text"
+              inputmode="numeric"
+              maxlength="1"
+              class="form-control form-control-lg text-center xa-otp-box"
+              [class.is-invalid]="otpInvalidOrExpired()"
+              (input)="onInput($index, $event)"
+              (keydown)="onKeyDown($index, $event)"
+              [attr.aria-label]="'Chiffre ' + ($index + 1)"
+              autocomplete="one-time-code"
+            />
+          }
+        </div>
+
+        @if (verifyotpForm.controls.otp.invalid && verifyotpForm.controls.otp.touched && !otpInvalidOrExpired()) {
+          <div class="text-danger small text-center mb-2" jhiTranslate="xalissoApp.otp.verifyotp.validation.otp.pattern">
+            Le code doit comporter 4 chiffres.
+          </div>
+        }
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-3" [disabled]="loading()">
+          @if (loading()) {
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <span jhiTranslate="xalissoApp.otp.verifyotp.buttons.verifying">Vérification…</span>
+          } @else {
+            <span jhiTranslate="xalissoApp.otp.verifyotp.buttons.verify">Vérifier</span>
+          }
+        </button>
+      </form>
+
+      <div class="text-center mt-4">
+        <span class="text-secondary small" jhiTranslate="xalissoApp.otp.verifyotp.noCode">Vous n'avez pas reçu de code ?</span>
+        @if (cooldown() > 0) {
+          <span class="d-block text-secondary small mt-1">
+            <span jhiTranslate="xalissoApp.otp.verifyotp.resendIn">Renvoyer dans</span> {{ cooldown() }}s
+          </span>
+        } @else {
+          <button
+            type="button"
+            class="btn btn-link p-0 align-baseline fw-semibold"
+            (click)="resendOtp()"
+            [disabled]="resending()"
+            jhiTranslate="xalissoApp.otp.verifyotp.buttons.resend"
+          >
+            Renvoyer le code
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>

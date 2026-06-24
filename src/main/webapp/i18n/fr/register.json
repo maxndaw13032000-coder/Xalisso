@@ -1,0 +1,46 @@
+{
+  "register": {
+    "title": "Création de compte utilisateur",
+    "form": {
+      "button": "Enregistrement"
+    },
+    "messages": {
+      "validate": {
+        "login": {
+          "required": "Votre nom d'utilisateur est obligatoire.",
+          "minlength": "Votre nom d'utilisateur doit contenir au moins un caractère.",
+          "maxlength": "Votre nom d'utilisateur ne peut pas contenir plus de 50 caractères.",
+          "pattern": "Votre nom d'utilisateur est invalide."
+        },
+        "phoneNumber": {
+          "required": "Votre numéro de téléphone est obligatoire.",
+          "minlength": "Votre numéro de téléphone doit contenir au moins 10 caractères.",
+          "maxlength": "Votre numéro de téléphone ne peut pas contenir plus de 15 caractères.",
+          "pattern": "Votre numéro de téléphone est invalide."
+        },
+        "firstName": {
+          "required": "Votre prénom est obligatoire.",
+          "minlength": "Votre prénom doit contenir au moins 1 caractère.",
+          "maxlength": "Votre prénom ne peut pas contenir plus de 50 caractères."
+        },
+        "lastName": {
+          "required": "Votre nom de famille est obligatoire.",
+          "minlength": "Votre nom de famille doit contenir au moins 1 caractère.",
+          "maxlength": "Votre nom de famille ne peut pas contenir plus de 50 caractères."
+        },
+        "indicative": {
+          "required": "Votre indicatif est obligatoire.",
+          "minlength": "Votre indicatif doit contenir au moins 1 caractère.",
+          "maxlength": "Votre indicatif ne peut pas contenir plus de 10 caractères."
+        }
+      },
+      "success": "<strong>Compte enregistré !</strong> Merci de vérifier votre email de confirmation.",
+      "error": {
+        "fail": "<strong>Compte non créé !</strong> Merci d'essayer à nouveau plus tard.",
+        "userexists": "<strong>Ce compte utilisateur existe déjà !</strong> Veuillez en choisir un autre.",
+        "emailexists": "<strong>Cet email est déjà utilisé !</strong> Veuillez en choisir un autre.",
+        "PhoneNumberExists": "<strong>Ce numéro de téléphone est déjà utilisé !</strong> Veuillez en choisir un autre."
+      }
+    }
+  }
+}

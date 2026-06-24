@@ -1,0 +1,30 @@
+{
+  "xalissoApp": {
+    "payout": {
+      "home": {
+        "title": "Payouts",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Payout",
+        "createOrEditLabel": "Créer ou éditer un Payout",
+        "notFound": "Aucun Payout trouvé"
+      },
+      "created": "Un nouveau Payout a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Payout avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Payout avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Payout {{ id }} ?"
+      },
+      "detail": {
+        "title": "Payout"
+      },
+      "id": "ID",
+      "reference": "Reference",
+      "amount": "Amount",
+      "operator": "Operator",
+      "status": "Status",
+      "createdAt": "Created At",
+      "beneficiary": "Beneficiary",
+      "tontine": "Tontine"
+    }
+  }
+}

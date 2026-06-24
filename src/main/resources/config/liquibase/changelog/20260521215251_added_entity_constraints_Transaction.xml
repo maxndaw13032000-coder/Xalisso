@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Transaction.
+    -->
+    <changeSet id="20260521215251-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="sender_id"
+                                 baseTableName="transaction"
+                                 constraintName="fk_transaction__sender_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_profile"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="receiver_id"
+                                 baseTableName="transaction"
+                                 constraintName="fk_transaction__receiver_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_profile"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="transaction_id"
+                                 baseTableName="rel_transaction__tontine"
+                                 constraintName="fk_rel_transaction__tontine__transaction_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="transaction"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="tontine_id"
+                                 baseTableName="rel_transaction__tontine"
+                                 constraintName="fk_rel_transaction__tontine__tontine_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tontine"
+                                 />
+    </changeSet>
+</databaseChangeLog>

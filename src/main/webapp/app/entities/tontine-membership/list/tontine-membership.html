@@ -1,0 +1,63 @@
+<section class="app-page">
+  <header class="app-page__header" id="page-heading" data-cy="TontineMembershipHeading">
+    <div>
+      <span class="app-page__eyebrow">Groupes</span>
+      <h1>Membres</h1>
+      <p>Visualisez l'ordre de tirage et les participants rattaches aux tontines.</p>
+    </div>
+    <div class="app-page__actions">
+      <button class="btn btn-light" type="button" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        Actualiser
+      </button>
+      <a id="jh-create-entity" data-cy="entityCreateButton" class="btn btn-primary" [routerLink]="['/tontine-membership/new']">
+        <fa-icon icon="plus" />
+        Ajouter
+      </a>
+    </div>
+  </header>
+
+  <jhi-alert-error />
+  <jhi-alert />
+
+  @if (tontineMemberships().length === 0) {
+    <div class="empty-state" id="no-result">
+      <fa-icon icon="users" />
+      <h2>Aucun membre</h2>
+      <p>Ajoutez les participants pour organiser les tours.</p>
+      <a class="btn btn-primary" [routerLink]="['/tontine-membership/new']">Ajouter un membre</a>
+    </div>
+  } @else {
+    <div class="entity-card-grid" id="entities">
+      @for (membership of tontineMemberships(); track trackId(membership)) {
+        <article class="entity-card entity-card--compact" data-cy="entityTable">
+          <div class="entity-card__top">
+            <div>
+              <span class="entity-card__label">Membre #{{ membership.user?.id || membership.id }}</span>
+              <h2>Tour {{ membership.drawOrder || '-' }}</h2>
+            </div>
+            <span class="status-pill">Tontine {{ membership.tontine?.id || '-' }}</span>
+          </div>
+
+          <div class="entity-card__meta">
+            <span>Inscrit le {{ membership.joinedAt | formatMediumDatetime }}</span>
+          </div>
+
+          <div class="entity-card__actions">
+            <a [routerLink]="['/tontine-membership', membership.id, 'view']" class="btn btn-light btn-sm" data-cy="entityDetailsButton">
+              <fa-icon icon="eye" />
+              Voir
+            </a>
+            <a [routerLink]="['/tontine-membership', membership.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+              <fa-icon icon="pencil-alt" />
+              Editer
+            </a>
+            <button type="button" (click)="delete(membership)" class="btn btn-outline-danger btn-sm" data-cy="entityDeleteButton">
+              <fa-icon icon="times" />
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

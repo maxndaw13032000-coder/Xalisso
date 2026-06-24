@@ -1,0 +1,172 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-user-profile-heading"
+        data-cy="UserProfileCreateUpdateHeading"
+        jhiTranslate="xalissoApp.userProfile.home.createOrEditLabel"
+      >
+        Créer ou éditer un User Profile
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let phoneNumberRef = editForm.get('phoneNumber')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_phoneNumber" jhiTranslate="xalissoApp.userProfile.phoneNumber">Phone Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="phoneNumber"
+            id="field_phoneNumber"
+            data-cy="phoneNumber"
+            formControlName="phoneNumber"
+          />
+          @if (phoneNumberRef.invalid && (phoneNumberRef.dirty || phoneNumberRef.touched)) {
+            <div>
+              @if (editForm.get('phoneNumber')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let indicativeRef = editForm.get('indicative')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_indicative" jhiTranslate="xalissoApp.userProfile.indicative">Indicative</label>
+          <input
+            type="text"
+            class="form-control"
+            name="indicative"
+            id="field_indicative"
+            data-cy="indicative"
+            formControlName="indicative"
+          />
+          @if (indicativeRef.invalid && (indicativeRef.dirty || indicativeRef.touched)) {
+            <div>
+              @if (editForm.get('indicative')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_gender" jhiTranslate="xalissoApp.userProfile.gender">Gender</label>
+          <input type="text" class="form-control" name="gender" id="field_gender" data-cy="gender" formControlName="gender" />
+        </div>
+
+        @let isVerifyRef = editForm.get('isVerify')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_isVerify" jhiTranslate="xalissoApp.userProfile.isVerify">Is Verify</label>
+          <input type="checkbox" class="form-check" name="isVerify" id="field_isVerify" data-cy="isVerify" formControlName="isVerify" />
+          @if (isVerifyRef.invalid && (isVerifyRef.dirty || isVerifyRef.touched)) {
+            <div>
+              @if (editForm.get('isVerify')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let isKycVerifiedRef = editForm.get('isKycVerified')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_isKycVerified" jhiTranslate="xalissoApp.userProfile.isKycVerified">Is Kyc Verified</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isKycVerified"
+            id="field_isKycVerified"
+            data-cy="isKycVerified"
+            formControlName="isKycVerified"
+          />
+          @if (isKycVerifiedRef.invalid && (isKycVerifiedRef.dirty || isKycVerifiedRef.touched)) {
+            <div>
+              @if (editForm.get('isKycVerified')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_user" jhiTranslate="xalissoApp.userProfile.user">User</label>
+          <select class="form-control" id="field_user" data-cy="user" name="user" formControlName="user" [compareWith]="compareUser">
+            <option [ngValue]="null"></option>
+            @for (userOption of usersSharedCollection(); track $index) {
+              <option [ngValue]="userOption">{{ userOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_kyc" jhiTranslate="xalissoApp.userProfile.kyc">Kyc</label>
+          <select class="form-control" id="field_kyc" data-cy="kyc" name="kyc" formControlName="kyc" [compareWith]="compareKyc">
+            <option [ngValue]="null"></option>
+            @for (kycOption of kycsCollection(); track $index) {
+              <option [ngValue]="kycOption">{{ kycOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_tontines" jhiTranslate="xalissoApp.userProfile.tontine">Tontine</label>
+          <select
+            class="form-control"
+            id="field_tontines"
+            data-cy="tontine"
+            multiple
+            name="tontines"
+            formControlName="tontines"
+            [compareWith]="compareTontine"
+          >
+            @for (tontineOption of tontinesSharedCollection(); track $index) {
+              <option [ngValue]="tontineOption">{{ tontineOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_notifications" jhiTranslate="xalissoApp.userProfile.notification">Notification</label>
+          <select
+            class="form-control"
+            id="field_notifications"
+            data-cy="notification"
+            multiple
+            name="notifications"
+            formControlName="notifications"
+            [compareWith]="compareNotification"
+          >
+            @for (notificationOption of notificationsSharedCollection(); track $index) {
+              <option [ngValue]="notificationOption">{{ notificationOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

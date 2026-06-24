@@ -1,0 +1,27 @@
+{
+  "xalissoApp": {
+    "kyc": {
+      "home": {
+        "title": "Kycs",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Kyc",
+        "createOrEditLabel": "Créer ou éditer un Kyc",
+        "notFound": "Aucun Kyc trouvé"
+      },
+      "created": "Un nouveau Kyc a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Kyc avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Kyc avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Kyc {{ id }} ?"
+      },
+      "detail": {
+        "title": "Kyc"
+      },
+      "id": "ID",
+      "idCardNumber": "Id Card Number",
+      "idCardRecto": "Id Card Recto",
+      "idCardVerso": "Id Card Verso",
+      "userProfile": "User Profile"
+    }
+  }
+}

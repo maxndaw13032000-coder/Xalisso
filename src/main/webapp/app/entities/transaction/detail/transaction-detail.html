@@ -1,0 +1,79 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (transaction(); as transactionRef) {
+      <div>
+        <h2 data-cy="transactionDetailsHeading"><span jhiTranslate="xalissoApp.transaction.detail.title">Transaction</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ transactionRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.transaction.reference">Reference</span></dt>
+          <dd>
+            <span>{{ transactionRef.reference }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.transaction.contributionAmount">Contribution Amount</span></dt>
+          <dd>
+            <span>{{ transactionRef.contributionAmount }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.transaction.operator">Operator</span></dt>
+          <dd>
+            <span [jhiTranslate]="'xalissoApp.Operator.' + (transactionRef.operator ?? 'null')">{{
+              { null: '', WAVE: 'WAVE', ORANGE_MONEY: 'ORANGE_MONEY' }[transactionRef.operator ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.transaction.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'xalissoApp.Status.' + (transactionRef.status ?? 'null')">{{
+              { null: '', DONE: 'DONE', ERROR: 'ERROR', PENDING: 'PENDING' }[transactionRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.transaction.createdAt">Created At</span></dt>
+          <dd>
+            <span>{{ transactionRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.transaction.sender">Sender</span></dt>
+          <dd>
+            @if (transaction()!.sender) {
+              <div>
+                <a [routerLink]="['/user-profile', transaction()!.sender?.id, 'view']">{{ transactionRef.sender?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.transaction.receiver">Receiver</span></dt>
+          <dd>
+            @if (transaction()!.receiver) {
+              <div>
+                <a [routerLink]="['/user-profile', transaction()!.receiver?.id, 'view']">{{ transactionRef.receiver?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="xalissoApp.transaction.tontine">Tontine</span></dt>
+          <dd>
+            @for (tontine of transactionRef.tontines; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/tontine', tontine.id, 'view']">{{ tontine?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/transaction', transactionRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
